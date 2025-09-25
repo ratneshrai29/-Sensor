@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drone-Collected AQI Data</title>
+
+  <link rel="icon" href="favicon.ico">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="gradient-bg min-h-screen flex flex-col">
+  <header class="text-black text-center py-8">
+    <h1 class="text-4xl font-bold">
+      <i class="fas fa-wind mr-2"></i>वायु SENSOR
+    </h1>
+  </header>
+
+  <main class="flex-grow flex flex-col p-4 space-y-4">
+    <!-- AQI Form -->
+    <div class="glass-effect p-6">
+      <form id="aqi-form" class="flex flex-col md:flex-row md:items-end space-y-4 md:space-y-0 md:space-x-4">
+        <!-- Location -->
+        <div class="flex-grow">
+          <label for="location" class="block mb-2 font-medium text">Location:</label>
+          <div class="relative">
+            <i class="fas fa-map-marker-alt input-icon"></i>
+            <select id="location" name="location" class="custom-input w-full appearance-none" required>
+              <option value="" disabled selected>Select a location</option>
+              <option value="current-location">Current Location</option>
+              <option value="CENTRAL DELHI">CENTRAL DELHI</option>
+              <option value="CHANDNI CHOWK">CHANDNI CHOWK</option>
+              <option value="CONNAUGHT PLACE">CONNAUGHT PLACE</option>
+              <option value="DWARKA">DWARKA</option>
+              <option value="EAST DELHI">EAST DELHI</option>
+              <option value="HAUZ KHAS">HAUZ KHAS</option>
+              <option value="INDIA GATE">INDIA GATE</option>
+              <option value="JANAKPURI">JANAKPURI</option>
+              <option value="JANPATH">JANPATH</option>
+              <option value="KALKAJI">KALKAJI</option>
+              <option value="KAROL BAGH">KAROL BAGH</option>
+              <option value="LAJPAT NAGAR">LAJPAT NAGAR</option>
+              <option value="MAUJPUR">MAUJPUR</option>
+              <option value="NEW DELHI">NEW DELHI</option>
+              <option value="NORTH DELHI">NORTH DELHI</option>
+              <option value="NORTH EAST DELHI">NORTH EAST DELHI</option>
+              <option value="NORTH WEST DELHI">NORTH WEST DELHI</option>
+              <option value="PALAM">PALAM</option>
+              <option value="QUTUB MINAR">QUTUB MINAR</option>
+              <option value="RED FORT">RED FORT</option>
+              <option value="ROHINI">ROHINI</option>
+              <option value="SHAHDARA">SHAHDARA</option>
+              <option value="SOUTH DELHI">SOUTH DELHI</option>
+              <option value="SOUTH EAST DELHI">SOUTH EAST DELHI</option>
+              <option value="SOUTH EX">SOUTH EX</option>
+              <option value="SOUTH WEST DELHI">SOUTH WEST DELHI</option>
+              <option value="WEST DELHI">WEST DELHI</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text">
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date -->
+        <div class="flex-grow">
+          <label for="date" class="block mb-2 font-medium text">Date:</label>
+          <div class="relative">
+            <i class="far fa-calendar-alt input-icon"></i>
+            <input type="date" id="date" name="date" class="custom-input w-full" required>
+          </div>
+        </div>
+
+        <!-- Time -->
+        <div class="flex-grow">
+          <label for="time" class="block mb-2 font-medium text">Time:</label>
+          <div class="relative">
+            <i class="far fa-clock input-icon"></i>
+            <input type="time" id="time" name="time" class="custom-input w-full" required>
+          </div>
+        </div>
+
+        <!-- Button -->
+        <div class="md:self-stretch flex items-end">
+          <button type="submit" class="w-full bg-indigo-500 text-white py-3 px-6 rounded-lg hover:bg-indigo-600 transition duration-300 flex items-center justify-center">
+            <i class="fas fa-search mr-2"></i>Get AQI Data
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Map -->
+    <div class="glass-effect p-6">
+      <h2 class="text-2xl font-semibold mb-4 text-black">Location Map</h2>
+      <div id="map"></div>
+    </div>
+
+    <!-- AQI Results -->
+    <div class="glass-effect p-6">
+      <h2 class="text-2xl font-semibold mb-4 text-black">AQI Results</h2>
+      <div id="aqi-grid" class="aqi-grid"></div>
+    </div>
+
+    <!-- Historical AQI Data -->
+    <div class="glass-effect p-6">
+      <h2 class="text-2xl font-semibold mb-4 text-black">Historical AQI Data</h2>
+      <canvas id="aqi-chart"></canvas>
+    </div>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+
+  <!-- Custom Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
